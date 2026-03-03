@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Project Specific
+downloads/
+links.txt
+LINK_BACKUP/
+*.mp4
+*.mkv
+*.webm
+
+# System
+.DS_Store
+Thumbs.db
