@@ -18,9 +18,9 @@ def fetch_links(url, output_file="links.txt"):
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             result = ydl.extract_info(url, download=False)
             
+            video_data = []
             if 'entries' in result:
                 # This handles playlists or channels (which act like playlists)
-                video_data = []
                 for entry in result['entries']:
                     if entry:
                         video_id = entry.get('id')
@@ -28,21 +28,21 @@ def fetch_links(url, output_file="links.txt"):
                         if video_id:
                             url = f"https://www.youtube.com/watch?v={video_id}"
                             video_data.append(f"{video_title} | {url}")
-                
-                # Save to file
-                with open(output_file, 'w', encoding='utf-8') as f:
-                    for line in video_data:
-                        f.write(line + '\n')
-                
                 print(f"Successfully fetched {len(video_data)} links.")
-                print(f"Links saved with titles to: {os.path.abspath(output_file)}")
-                return video_data
             else:
                 # If it's just a single video
                 video_title = result.get('title', 'Unknown Title')
                 video_url = result.get('webpage_url')
                 print(f"Single video detected: {video_title}")
-                return [f"{video_title} | {video_url}"]
+                video_data.append(f"{video_title} | {video_url}")
+
+            # Save to file
+            with open(output_file, 'w', encoding='utf-8') as f:
+                for line in video_data:
+                    f.write(line + '\n')
+            
+            print(f"Links saved with titles to: {os.path.abspath(output_file)}")
+            return video_data
 
     except Exception as e:
         print(f"An error occurred: {e}")

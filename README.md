@@ -33,21 +33,33 @@ winget install Gyan.FFmpeg
 
 ## 🚀 How to Use
 
-### Step 1: Fetch Links
-Get all video titles and URLs from a YouTube URL:
+The easiest way is to use the interactive starter script:
+
 ```powershell
-python fetch_links.py https://www.youtube.com/@takeUforward/videos
+python start.py
 ```
-*Creates a file called `links.txt`.*
 
-### Step 2: Download Everything
-Download all the videos listed in `links.txt` in high quality:
+### 💬 What it does:
+1.  **🔗 Prompts for URL:** Enter the link to a video, playlist, or channel.
+2.  **🔍 Fetches Details:** Automatically extracts titles and URLs and saves them to `links.txt`.
+3.  **🔢 Auto-configures Speed:** 
+    *   If it's a **single video**, it starts downloading immediately.
+    *   If it's a **playlist**, it asks you for the number of parallel downloads (e.g., 20) and then starts.
+4.  **📺 Downloads in High Quality:** Automatically finds FFmpeg and merges video + audio into a high-quality MP4.
+
+---
+
+### 🐢 Advanced/Manual Usage
+If you prefer running individual pieces of the engine:
+
+**1. Fetch Links Only:**
 ```powershell
-# Default (5 at a time)
-python parallel_download.py
+python fetch_links.py <URL>
+```
 
-# High Speed (20 at a time)
-python parallel_download.py links.txt 20
+**2. Download from List:**
+```powershell
+python parallel_download.py links.txt <threads>
 ```
 
 ---

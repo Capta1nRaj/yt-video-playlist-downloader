@@ -26,15 +26,21 @@ def interactive_start():
         print("❌ Error: Could not find any videos at that link.")
         return
 
-    # 3. Ask for Threads
-    print("\n" + "-"*40)
-    print("⚡ Step 2: Configure Download Speed")
-    threads = input("🔢 How many parallel downloads? (Suggested: 10-20): ").strip()
-    if not threads:
-        threads = "10"
+    # 3. Determine Number of Threads
+    with open("links.txt", "r", encoding="utf-8") as f:
+        link_count = sum(1 for line in f if line.strip())
+
+    if link_count <= 1:
+        threads = "1"
+    else:
+        print("\n" + "-"*40)
+        print("⚡ Step 2: Configure Download Speed")
+        threads = input("🔢 How many parallel downloads? (Suggested: 10-20): ").strip()
+        if not threads:
+            threads = "10"
 
     # 4. Run the Downloader
-    print(f"\n🚀 Step 3: Starting high-quality downloads ({threads} threads)...")
+    print(f"\n🚀 Step 3: Starting high-quality download{'s' if link_count > 1 else ''} ({threads} thread{'s' if threads != '1' else ''})...")
     try:
         subprocess.run(["python", "parallel_download.py", "links.txt", threads], check=True)
     except KeyboardInterrupt:

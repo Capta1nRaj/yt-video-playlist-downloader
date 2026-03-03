@@ -20,10 +20,10 @@ python start.py
 ```
 
 ### 💬 What the Prompt Looks Like:
-When you run `start.py`, it will ask you two simple questions:
+When you run `start.py`, it will ask you for a URL.
 
 1.  **🔗 YouTube Link:** Paste the link to a Video, Playlist, or a Channel.
-2.  **🔢 Parallel Downloads:** Enter how many videos you want to download at once (e.g., `10` or `20`).
+2.  **🔢 Parallel Downloads:** *Only for playlists/channels.* Enter how many videos you want to download at once (e.g., `10` or `20`). If you provide a single video link, this step is skipped automatically.
 
 ---
 
@@ -83,6 +83,26 @@ DONE: Maximum Depth in Binary Tree | Height of Binary Tree | C++ | Java | https:
 DONE: Check for Balanced Binary Tree | C++ | Java | https://www.youtube.com/watch?v=Yt50Jfbd8Po
 ...
 ```
+
+---
+
+### Example C: Single Video Download (Auto-Detected)
+**Command:** `python start.py`
+**Input:** `https://youtu.be/URwVV5tTJIA`
+
+**Console Output:**
+```text
+🔗 Paste the YouTube Link: https://youtu.be/URwVV5tTJIA
+
+🔍 Step 1: Fetching video details from YouTube...
+Single video detected: The new MacBook Air with M5
+Links saved with titles to: D:\yt-dl\links.txt
+
+🚀 Step 3: Starting high-quality download (1 thread)...
+Starting: https://www.youtube.com/watch?v=URwVV5tTJIA
+DONE: https://www.youtube.com/watch?v=URwVV5tTJIA
+```
+*Note: Step 2 is skipped automatically because only one video was found.*
 
 ---
 
