@@ -46,11 +46,12 @@ def download_video(link, output_dir):
         return "LOW_STORAGE"
 
     ydl_opts = {
-        'format': 'bestvideo+bestaudio/best', # Best quality (requires ffmpeg for 1080p+)
+        'format': 'bestvideo*+bestaudio/best',
+        'merge_output_format': 'mp4',
         'outtmpl': os.path.join(output_dir, '%(title)s.%(ext)s'),
         'noplaylist': True,
         'quiet': True,
-        'no_warnings': True,
+        'no_warnings': False,
         'continuedl': True,
         'nooverwrites': True,
         'ffmpeg_location': FFMPEG_PATH, # <-- Explicitly tell it where ffmpeg is
@@ -86,6 +87,8 @@ def main(file_path="links.txt", max_workers=5):
 
     print(f"🚀 Starting safe parallel download of {len(links)} videos with {max_workers} threads...")
     print(f"🛡️  Safety: Script will auto-stop if disk space drops below {MIN_FREE_SPACE_GB} GB.")
+    if not FFMPEG_PATH:
+        print("⚠️  FFmpeg not found. High resolutions that need stream merging may fall back to lower quality.")
 
     try:
         with ThreadPoolExecutor(max_workers=max_workers) as executor:

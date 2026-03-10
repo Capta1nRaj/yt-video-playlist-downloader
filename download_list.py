@@ -2,6 +2,35 @@ import yt_dlp
 import sys
 import os
 
+
+def get_ffmpeg_path():
+    """Find ffmpeg executable from PATH or common WinGet install locations."""
+    import shutil
+
+    path = shutil.which('ffmpeg')
+    if path:
+        return path
+
+    winget_base = os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\WinGet\Packages")
+    if os.path.exists(winget_base):
+        for root, dirs, files in os.walk(winget_base):
+            if "ffmpeg.exe" in files:
+                return os.path.join(root, "ffmpeg.exe")
+
+    return None
+
+
+def get_js_runtimes():
+    """Return available JS runtimes in yt-dlp format: runtime:path."""
+    import shutil
+
+    runtimes = []
+    for runtime_name in ("node", "deno", "bun"):
+        runtime_path = shutil.which(runtime_name)
+        if runtime_path:
+            runtimes.append(f"{runtime_name}:{runtime_path}")
+    return runtimes
+
 def download_from_file(file_path="links.txt", output_dir="downloads"):
     """Download videos from a list of URLs in a text file."""
     if not os.path.exists(file_path):
@@ -13,10 +42,20 @@ def download_from_file(file_path="links.txt", output_dir="downloads"):
 
     print(f"Reading links from {file_path} and downloading to {output_dir}...")
 
+    ffmpeg_path = get_ffmpeg_path()
+    js_runtimes = get_js_runtimes()
+    if not ffmpeg_path:
+        print("⚠️  FFmpeg not found. Separate best video+audio streams cannot be merged, so quality may be limited.")
+    if not js_runtimes:
+        print("⚠️  No JavaScript runtime found (node/deno/bun). Some YouTube formats may be missing.")
+
     ydl_opts = {
-        'format': 'best[ext=mp4]/best', # Get best single file (usually 720p mp4) to avoid merging
+        'format': 'bestvideo*+bestaudio/best',
+        'merge_output_format': 'mp4',
         'outtmpl': os.path.join(output_dir, '%(title)s.%(ext)s'),
         'noplaylist': True,
+        'ffmpeg_location': ffmpeg_path,
+        'js_runtimes': js_runtimes,
     }
 
     with open(file_path, 'r', encoding='utf-8') as f:
